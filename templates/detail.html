@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="display: flex; gap: 60px; margin-top: 60px; align-items: start;">
+
+    <!-- Левая часть: Изображение -->
+    <div style="flex: 1; background: white; padding: 40px; border-radius: 30px; box-shadow: 0 10px 40px rgba(0,0,0,0.04); text-align: center;">
+        <img src="{{ product.get_image }}" style="max-width: 100%; max-height: 500px; object-fit: contain; border-radius: 15px;">
+    </div>
+
+    <!-- Правая часть: Инфо -->
+    <div style="flex: 1;">
+        <p style="color: #bf4800; font-weight: 600; text-transform: uppercase; font-size: 14px; margin-bottom: 10px;">Новинка</p>
+        <h1 style="font-size: 48px; font-weight: 600; margin: 0 0 20px 0;">{{ product.title }}</h1>
+        <p style="font-size: 24px; font-weight: 500; margin-bottom: 30px;">{{ product.price }} $</p>
+
+        <div style="background: #f5f5f7; padding: 25px; border-radius: 18px; margin-bottom: 30px;">
+            <h3 style="margin-top: 0; font-size: 17px;">Описание</h3>
+            <p style="color: #1d1d1f; line-height: 1.5; font-size: 16px;">{{ product.description }}</p>
+        </div>
+
+        <div style="display: flex; gap: 15px;">
+            <a href="{% url 'buy' product.pk %}" class="btn" style="padding: 15px 40px; font-size: 18px; font-weight: 600;">Купить</a>
+
+            <a href="{% url 'toggle_fav' product.pk %}"
+               style="display: flex; align-items: center; justify-content: center; width: 55px; height: 55px; border: 1px solid #d2d2d7; border-radius: 50%; text-decoration: none; font-size: 24px;">
+                {% if user in product.favorites.all %}❤️{% else %}🤍{% endif %}
+            </a>
+
+            {% if user == product.seller %}
+                <a href="{% url 'product_edit' product.pk %}" style="padding: 15px 20px; color: #0071e3; text-decoration: none; font-weight: 500;">Редактировать</a>
+                <a href="{% url 'product_delete' product.pk %}" style="padding: 15px 20px; color: #ff3b30; text-decoration: none; font-weight: 500;" onclick="return confirm('Удалить этот товар?')">Удалить</a>
+            {% endif %}
+        </div>
+
+        <p style="margin-top: 40px; color: #86868b; font-size: 14px;">
+            Продавец: <strong>{{ product.seller.username }}</strong>
+        </p>
+    </div>
+</div>
+{% endblock %}
