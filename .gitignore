@@ -1,0 +1,8 @@
+.env
+db.postgresql
+/media/
+__pycache__/
+*.рус
+.venv/
+venv/
+.DS_Store
