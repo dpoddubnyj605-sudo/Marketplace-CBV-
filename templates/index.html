@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{{ title|default:"Витрина" }}</h2>
+<div class="grid">
+    {% for p in products %}
+    <div class="card">
+        <img src="{{ p.get_image }}">
+        <h3>{{ p.title }}</h3>
+        <p>{{ p.price }} $</p>
+        <a href="{% url 'detail' p.pk %}" class="btn">Подробнее</a>
+        <a href="{% url 'toggle_fav' p.pk %}">{% if user in p.favorites.all %}❤️{% else %}🤍{% endif %}</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

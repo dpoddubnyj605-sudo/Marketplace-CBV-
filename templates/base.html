@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Apple Store</title>
+    <style>
+        body { font-family: -apple-system, sans-serif; background: #f5f5f7; margin: 0; }
+        nav { background: rgba(255,255,255,0.8); backdrop-filter: blur(20px); padding: 15px 10%; position: sticky; top: 0; display: flex; justify-content: space-between; border-bottom: 1px solid #d2d2d7; z-index: 10; }
+        .container { max-width: 1000px; margin: 50px auto; padding: 0 20px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; }
+        .card { background: white; border-radius: 20px; padding: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); text-align: center; }
+        .btn { background: #0071e3; color: white; padding: 10px 20px; border-radius: 980px; text-decoration: none; display: inline-block; border: none; }
+        img { max-width: 100%; border-radius: 12px; height: 200px; object-fit: contain; }
+    </style>
+</head>
+<body>
+<nav>
+    <a href="{% url 'index' %}" style="text-decoration:none; color:black; font-weight:bold;">Apple Store</a>
+    <div>
+        {% if user.is_authenticated %}
+            <a href="{% url 'favorites' %}">❤</a>
+            {% if user.role == 'seller' %}<a href="{% url 'product_add' %}" style="margin: 0 15px;">Продать</a>{% endif %}
+            <form action="{% url 'logout' %}" method="post" style="display:inline;">{% csrf_token %}<button type="submit">Выйти</button></form>
+        {% else %}
+            <a href="{% url 'login' %}">Войти</a> | <a href="{% url 'register' %}">Регистрация</a>
+        {% endif %}
+    </div>
+</nav>
+<div class="container">{% block content %}{% endblock %}</div>
+</body>
+</html>
