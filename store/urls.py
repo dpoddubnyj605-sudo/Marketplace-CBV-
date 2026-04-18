@@ -2,13 +2,13 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
-    path('', views.index, name='index'),
-    path('register/', views.register, name='register'),
-    path('product/<int:pk>/', views.detail, name='detail'),
-    path('product/add/', views.product_upsert, name='product_add'),
-    path('product/edit/<int:pk>/', views.product_upsert, name='product_edit'),
-    path('product/delete/<int:pk>/', views.product_delete, name='product_delete'),
-    path('product/fav/<int:pk>/', views.toggle_fav, name='toggle_fav'),
-    path('favorites/', views.favorites_list, name='favorites'),
-    path('buy/<int:pk>/', views.buy, name='buy'),
+    path('', views.ProductListView.as_view(), name='index'),
+    path('register/', views.RegisterView.as_view(), name='register'),
+    path('product/<int:pk>/', views.ProductDetailView.as_view(), name='detail'),
+    path('product/add/', views.ProductCreateView.as_view(), name='product_add'),
+    path('product/edit/<int:pk>/', views.ProductUpdateView.as_view(), name='product_edit'),
+    path('product/delete/<int:pk>/', views.ProductDeleteView.as_view(), name='product_delete'),
+    path('product/fav/<int:pk>/', views.ToggleFavoriteView.as_view(), name='toggle_fav'),
+    path('favorites/', views.FavoriteListView.as_view(), name='favorites'),
+    path('buy/<int:pk>/', views.BuyProductView.as_view(), name='buy'),
 ]
